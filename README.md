@@ -37,8 +37,14 @@ An API key is required and is read from an environment variable named `RESTCOUNT
 4. Set your API key as an environment variable:
 
    ```bash
-   export RESTCOUNTRIES_API_KEY="rc_live_9f31d66f30284546b2ebf2b63438fa84"
-   ```
+   export ### API Key Setup
+
+1. Create a `.env` file in the project folder.
+2. Add your API key:
+
+   RESTCOUNTRIES_API_KEY=your_api_key_here
+
+3. Keep the `.env` file private. It is excluded from Git using `.gitignore`.
 
 
 ## Usage
