@@ -37,7 +37,7 @@ An API key is required and is read from an environment variable named `RESTCOUNT
 4. Set your API key as an environment variable:
 
    ```bash
-   export RESTCOUNTRIES_API_KEY="rc_live_018430fc7b7649dd8e6190836d0c0ef8"
+   export RESTCOUNTRIES_API_KEY="rc_live_9f31d66f30284546b2ebf2b63438fa84"
    ```
 
 
