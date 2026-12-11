@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_URL = "https://api.restcountries.com/countries/v5?limit=5"  # Replace with your chosen API endpoint
+API_URL = "https://api.restcountries.com/countries/v5?limit=5"  
 
 def fetch_data():
     """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
@@ -28,6 +28,7 @@ def fetch_data():
     
 def process_data(data):
     """Extract and transform the fields you need."""
+
     results = []
 
     for country in data["data"]["objects"]:
