@@ -1,6 +1,8 @@
 import requests
 import os
 from dotenv import load_dotenv
+from data_cleaning import clean_data
+from csv_export import export_to_csv
 
 load_dotenv()
 
@@ -107,28 +109,36 @@ def main():
         return
 
     records = process_data(data)
+    cleaned_records = clean_data(records)
+
+    print(f"Loaded {len(records)} country records.")
+    print(f"Cleaned records: {len(cleaned_records)}")
 
     while True:
         print("\n1. Search by region")
         print("2. Search by country")
-        print("3. Exit")
+        print("3. Export cleaned data to CSV")
+        print("4. Exit")
 
-        choice = input("Choose an option (1, 2, or 3): ")
+        choice = input("Choose an option (1, 2, 3, or 4): ").strip()
 
         if choice == "1":
-            filtered_records = filter_by_region(records)
+            filtered_records = filter_by_region(cleaned_records)
             display_results(filtered_records)
 
         elif choice == "2":
-            filtered_records = search_by_country(records)
+            filtered_records = search_by_country(cleaned_records)
             display_results(filtered_records)
 
         elif choice == "3":
+            export_to_csv(cleaned_records)
+
+        elif choice == "4":
             print("Thank you for using Country Explorer!")
             break
 
         else:
-            print("Invalid choice. Please enter 1, 2, or 3.")
+            print("Invalid choice. Please enter 1, 2, 3, or 4.")
 
 
 if __name__ == "__main__":
