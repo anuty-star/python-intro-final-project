@@ -14,6 +14,9 @@ An API key is required and is read from an environment variable named `RESTCOUNT
 
 ## Installation
 
+
+python test_cleaning.py
+
 1. Clone the repository:
 
    ```bash
@@ -107,3 +110,17 @@ The CSV file contains these columns:
 - languages
 
 The project uses Python's `csv.DictWriter` to write the records and the `os` module to display the saved file location.
+
+## Video Demo
+
+Watch the 2–4 minute demonstration of Country Explorer:
+
+[Watch Week 11 Project Demo](https://youtu.be/oy5Czr30Fe8)
+
+## Testing
+
+Run the data cleaning test script:
+
+```bash
+python test_cleaning.py
+```
