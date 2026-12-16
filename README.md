@@ -14,6 +14,9 @@ An API key is required and is read from an environment variable named `RESTCOUNT
 
 ## Installation
 
+
+python test_cleaning.py
+
 1. Clone the repository:
 
    ```bash
@@ -34,10 +37,8 @@ An API key is required and is read from an environment variable named `RESTCOUNT
    pip install -r requirements.txt
    ```
 
-4. Set your API key as an environment variable:
+## API Key Setup
 
-   ```bash
-   export ### API Key Setup
 
 1. Create a `.env` file in the project folder.
 2. Add your API key:
@@ -55,17 +56,19 @@ Run the program:
 python main.py
 ```
 
-The program displays a menu with three options:
+The program displays a menu with four options:
 
 1. Search by region
 2. Search by country
-3. Exit
+3. Export cleaned data to CSV
+4. Exit
 
 ## CLI Interactions
 
 - **Search by region:** Enter a region name, such as Africa, Asia, Europe, or Oceania, to find matching countries.
 - **Search by country:** Enter a full or partial country name to find matching records.
-- **Exit:** Select option 3 to close the program.
+- **Export cleaned data to CSV:** Export validated country records to `countries_cleaned.csv`.
+- **Exit:** Select option 4 to close the program.
 
 The program displays the following information for each matching country:
 
@@ -77,3 +80,47 @@ The program displays the following information for each matching country:
 - Languages
 
 The application also handles invalid menu choices, unavailable search results, and API request errors.
+
+
+## Week 11: Data Cleaning and CSV Export
+
+
+The application cleans country records before displaying or exporting them.
+
+### Data Cleaning Decisions
+
+- **Country name:** Records with missing or blank country names are removed.
+- **Region:** Missing region values are replaced with `Unknown`.
+- **Population:** Population values are converted to integers. Records with missing, invalid, or negative populations are removed.
+- **Capital:** Missing capital values are replaced with `Unknown`.
+- **Currency:** Missing currency values are replaced with `Unknown`.
+- **Languages:** Missing language values are replaced with `Unknown`.
+
+### CSV Export
+
+Cleaned country records are exported to `countries_cleaned.csv`.
+
+The CSV file contains these columns:
+
+- name
+- region
+- population
+- capital
+- currency
+- languages
+
+The project uses Python's `csv.DictWriter` to write the records and the `os` module to display the saved file location.
+
+## Video Demo
+
+Watch the 2–4 minute demonstration of Country Explorer:
+
+[Watch Week 11 Project Demo](https://youtu.be/oy5Czr30Fe8)
+
+## Testing
+
+Run the data cleaning test script:
+
+```bash
+python test_cleaning.py
+```
